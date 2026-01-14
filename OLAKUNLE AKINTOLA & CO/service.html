@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLAKUNLE AKINTOLA & CO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+  /* ---------- HEADER ---------- */
+        /* HEADER STYLING */
+        header {
+            background: linear-gradient(135deg, #0A2342 0%, #0D2E52 100%);
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        header img {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        header img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Desktop Navigation */
+        nav {
+            display: flex;
+            flex-direction: row;
+            gap: 2px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: orange;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover {
+            color: orange;
+            background-color: rgba(255, 165, 0, 0.1);
+        }
+
+        nav a:hover::after {
+            width: 70%;
+        }
+
+        nav a strong {
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 30px;
+            cursor: pointer;
+            user-select: none;
+            color: white;
+            transition: all 0.3s ease;
+            padding: 5px;
+        }
+
+        .menu-icon:hover {
+            color: orange;
+            transform: scale(1.1);
+        }
+
+        /* Overlay for mobile menu */
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            backdrop-filter: blur(3px);
+        }
+
+        .menu-overlay.show {
+            display: block;
+        }
+
+        /* Mobile Menu */
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 20px;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            header img {
+                height: 45px;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background: linear-gradient(180deg, #0A2342 0%, #051b2f 100%);
+                width: 280px;
+                padding: 0;
+                margin-top: 0;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                z-index: 1001;
+                border-top: 3px solid orange;
+                border-radius: 0 0 8px 8px;
+                overflow: hidden;
+            }
+
+            nav.show {
+                display: flex;
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            nav a {
+                padding: 14px 22px;
+                border-bottom: 1px solid rgba(255, 165, 0, 0.1);
+                text-align: left;
+                font-size: 15px;
+                font-weight: 500;
+                letter-spacing: 0.3px;
+                transition: all 0.2s ease;
+                border-radius: 0;
+                margin: 0;
+            }
+
+            nav a::after {
+                display: none;
+            }
+
+            nav a:hover {
+                background-color: rgba(255, 165, 0, 0.15);
+                padding-left: 28px;
+                color: orange;
+            }
+
+            nav a:last-child {
+                border-bottom: none;
+            }
+
+            nav a strong {
+                display: block;
+                font-size: 12px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: orange;
+                margin-bottom: 2px;
+            }
+
+            .menu-icon {
+                display: block;
+                font-size: 28px;
+            }
+        }
+
+
+
+        .hero {
+            background: url('./backgrandimg/backgr2.jpeg') center/cover no-repeat;
+            padding: 100px 20px;
+            color: white;
+            text-align: center;
+            position: relative;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: auto;
+        }
+
+           /* ---------- SERVICES ---------- */
+        .services {
+            padding: 50px;
+            background: #f8f8f8;
+            text-align: center;
+        }
+        .services h3 {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+        /* Service Grid Layout */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Service Card */
+.service {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 250px;
+    text-align: center;
+
+    /* Animation */
+    animation: popUp 0.6s ease forwards;
+}
+
+/* Pop Up Animation */
+@keyframes popUp {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Delay for each card */
+.service:nth-child(1) { animation-delay: 0s; }
+.service:nth-child(2) { animation-delay: 0.1s; }
+.service:nth-child(3) { animation-delay: 0.2s; }
+.service:nth-child(4) { animation-delay: 0.3s; }
+
+/* Orange Button */
+.orange-btn {
+    background-color: orange;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+/* Hover Effects */
+.orange-btn:hover {
+    background-color: darkorange;
+    transform: scale(1.05);
+}
+
+.service:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+        /* ---------- FOOTER ---------- */
+        
+  .site-footer {
+    background: #0b1324;
+    color: #cbd5e1;
+    font-family: system-ui, sans-serif;
+  }
+  .footer-top {
+    padding: 3rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+  .footer-col h3, .footer-col h4 {
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  .footer-col p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer-col ul li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-col ul li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .footer-col ul li a:hover {
+    color: #38bdf8;
+  }
+  .social-links a img {
+    width: 24px;
+    height: 24px;
+    margin-right: 0.5rem;
+    filter: brightness(0) invert(1);
+    transition: filter 0.2s ease;
+  }
+  .social-links a:hover img {
+    filter: brightness(0) invert(0.6) sepia(1) hue-rotate(180deg) saturate(5);
+  }
+  .footer-bottom {
+    background: #0a0f1d;
+    padding: 1rem 1rem;
+    font-size: 0.85rem;
+    text-align: center;
+    color: #94a3b8;
+  }
+  .footer-bottom .disclaimer {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+
+    </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="OAC Legal Logo">
+    <span class="menu-icon" onclick="toggleMenu()">☰</span>
+    <nav id="navMenu">
+        <a href="./home.html">Home</a>
+        <a href="./home.html#services">Services</a>
+        <a href="./home.html#about">About</a>
+        <a href="./home.html#contact">Contact</a>
+    </nav>
+</header>
+
+
+    <section class="hero">
+        <h1>Our Prectice Areas</h1>
+            </section>
+
+    <section class="services" id="services">
+        <h3>Our Practice Areas</h3>
+        <div class="service-grid">
+            <div class="service">
+                <h4>CRIMINAL LAW</h4>
+                <p>Defending your rights with expertise and dedication.</p>
+                <button class="orange-btn" onclick="window.location.href='criminal-law.html'">Find out more</button>
+            </div>
+            <div class="service">
+                <h4>BANKING &INSURANCE </h4>
+                <p>Guidance for businesses in contracts, compliance, and disputes Our practice is structured to respond to the specific needs of banks and insurance companies.</p>
+                <button class="orange-btn" onclick="window.location.href='bankinsurance.html'">Find out more</button>
+            </div>
+            <div class="service">
+                <h4>EMPLOYMENT/LABOUR LAW </h4>
+                <p>OAC advises employers on all aspect of employment law-dispute resolution and advisory. OAC defends corporate clients against unfair dismissal claims and also represent our clients in Jabour relations cases.</p>
+                <button class="orange-btn"onclick="window.location.href='employment.html'">Find out more</button>
+            </div>
+            <div class="service">
+                <h4>OIL AND GAS</h4>
+                <p>OAC practice in the area of oil and gas is unmatchable. Our experience in this area is include in the link.</p>
+                <button class="orange-btn"onclick="window.location.href='oil-gas.html'">Find out more</button>
+            </div>
+            <div class="service">
+                <h4>CAPITAL MARKET </h4>
+                <p>OAC area of practice in the capital market sector includes litigation arising from capital market operations, advisory on right issues,and more in the link below.</p>
+                <button class="orange-btn"onclick="window.location.href='capital.html'">Find out more</button>
+            </div>
+            <div class="service">
+                <h4>CORPORATE AND COMMERCIAL LAW </h4>
+                <p>OAC is involved in commercial law practice and has over the years advised numerous business concerns and organizations in all phases of their operations.</p>
+                <button class="orange-btn"onclick="window.location.href='cooperate.html'">Find out more</button>
+            </div>
+            <div class="service">
+                <h4>FOREIGN INVESTMENT</h4>
+                <p>OAC provides services to foreign companies and individual investors wishing to establish business in Nigeria.</p>
+                <button class="orange-btn"onclick="window.location.href='foreign.html'">Find out more</button>
+            </div>
+            <div class="service">
+                <h4>TRADE MARKS</h4>
+                <p>OAC has expertise in representation and registration of clients' trademarks and trade names. It also involves in intellectual property litigation.</p>
+                <button class="orange-btn"onclick="window.location.href='trade.html'">Find out more</button>
+            </div>
+            <div class="service">
+                <h4>TAXATION </h4>
+                <p>Our practice in the area of taxation covers advising on all aspects of corporate and private 
+                    individual tax matters, tax litigation, filing of tax returns etc.</p>
+                    <button class="orange-btn"onclick="window.location.href='taxtion.html'">Find our more</button>
+            </div>
+            <div class="service">
+                <h4>PROPERTY/REAL ESTATES </h4>
+                <p>Our practice in this area covers various aspects of property law including the preparation and perfection of leases, tenancy agreements, assignments, transfers, mortgages, obtention of government consents and approval incidental to these transactions.</p>
+                <button class="orange-btn"onclick="window.location.href='property.html'">Find out more</button>
+            </div>
+            <div class="service">
+                <h4>LITIGATION </h4>
+                <p>OAC offers services in the area of litigation from the High Court to the Supreme Court. </p>
+                <button class="orange-btn"onclick="window.location.href='litigation.html'">Find out more</button>
+            </div>
+            <div class="service">
+                <h4>FAMILY LAW</h4>
+                <p>Compassionate solutions for sensitive family matters.</p>
+                <button class="orange-btn"onclick="window.location.href='family.html'">Find out more</button>
+            </div>
+        </div>
+    </section>
+
+    
+       
+<!-- CONTACT -->
+    <footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-container">
+      <!-- About -->
+      <div class="footer-col">
+        <h3>OAC Legal Practitioners</h3>
+        <p>Providing expert legal solutions with integrity, precision, and dedication. Serving clients in Nigeria’s banking, insurance, corporate, and capital market sectors with unmatched expertise.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li>Home</li>
+          <li>About Us</li>
+          <li>Practice Areas</li>
+          <li>Our Team</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+
+      <!-- Practice Areas -->
+      <div class="footer-col">
+        <h4>Practice Areas</h4>
+        <ul>
+          <li><a href="./capital.html">Capital Market Law</a></li>
+          <li><a href="./bankinsurance.html">Banking &amp; Insurance</a></li>
+          <li><a href="./cooperate.html">Corporate &amp; Commercial</a></li>
+          <li><a href="./foriegn.html">Foreign Investment</a></li>
+          <li><a href="./employment.html">Employment &amp; Labour Law</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+       <p>📍 Olakunle Akintola & Co. NO.56, Liberty Stadium Road, Beside Okart Furniture,<br> 
+           Off Ring-Road, Oke-Ado, Ibadan, Oyo State.</p>
+        <p>📞 <a href="tel:+234 703 5644 544">+234 703 5644 544</a></p>
+        <p>📧 <a href="akintolaolakunle@yahoo.com">akintolaolakunle@yahoo.com</a></p>
+        <div class="social-links">
+        <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd5e1" viewBox="0 0 24 24">
+        <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 
+        23.403.597 24 1.325 24h11.495v-9.294H9.692v-3.622h3.128V8.413
+        c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.794.143v3.24h-1.918
+        c-1.504 0-1.796.716-1.796 1.765v2.316h3.588l-.467 3.622h-3.121V24h6.116
+        C23.403 24 24 23.403 24 22.676V1.325C24 .597 23.403 0 22.675 0z"/></svg></a>
+        
+        <a href="#" aria-label="twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd5e1" viewBox="0 0 24 24">
+        <path d="M22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 
+        23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 
+        22.271V1.729C24 .774 23.2 0 22.225 0zM7.119 20.452H3.56V9.035h3.559
+        v11.417zM5.34 7.511c-1.137 0-2.057-.92-2.057-2.057 
+        0-1.138.92-2.058 2.057-2.058 1.138 0 2.058.92 
+        2.058 2.058 0 1.137-.92 2.057-2.058 2.057zm15.112 
+        12.941h-3.558v-5.569c0-1.327-.026-3.037-1.852-3.037-1.853 
+        0-2.137 1.448-2.137 2.944v5.662h-3.558V9.035h3.415v1.561h.048
+        c.476-.9 1.637-1.852 3.37-1.852 3.605 0 4.27 2.372 4.27 
+        5.455v6.253z"/></svg></a>
+
+        <a href="#" aria-label="linkedin">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd5e1" viewBox="0 0 24 24">
+        <path d="M22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 
+        23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 
+        22.271V1.729C24 .774 23.2 0 22.225 0zM7.119 20.452H3.56V9.035h3.559
+         v11.417zM5.34 7.511c-1.137 0-2.057-.92-2.057-2.057 
+         0-1.138.92-2.058 2.057-2.058 1.138 0 2.058.92 
+         2.058 2.058 0 1.137-.92 2.057-2.058 2.057zm15.112 
+        12.941h-3.558v-5.569c0-1.327-.026-3.037-1.852-3.037-1.853 
+        0-2.137 1.448-2.137 2.944v5.662h-3.558V9.035h3.415v1.561h.048
+        c.476-.9 1.637-1.852 3.37-1.852 3.605 0 4.27 2.372 4.27 
+        5.455v6.253z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-container">
+      <p>&copy; 2025 OAC Legal Practitioners. All Rights Reserved.</p>
+      <p class="disclaimer">Disclaimer: This website provides general information and does not constitute legal advice. For specific guidance, please consult our legal team.</p>
+    </div>
+  </div>
+</footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navMenu").classList.toggle("show");
+        }
+    </script>
+
+</body>
+</html>

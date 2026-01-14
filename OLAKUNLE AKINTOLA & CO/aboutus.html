@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OLAKUNLE AKINTOLA & CO</title>
+  <style>
+    :root {
+      --brand: #0ea5e9;
+      --brand-dark: #075985;
+      --text: #0f172a;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+     /* ---------- HEADER ---------- */
+        /* HEADER STYLING */
+        header {
+            background: linear-gradient(135deg, #0A2342 0%, #0D2E52 100%);
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        header img {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        header img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Desktop Navigation */
+        nav {
+            display: flex;
+            flex-direction: row;
+            gap: 2px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: orange;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover {
+            color: orange;
+            background-color: rgba(255, 165, 0, 0.1);
+        }
+
+        nav a:hover::after {
+            width: 70%;
+        }
+
+        nav a strong {
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 30px;
+            cursor: pointer;
+            user-select: none;
+            color: white;
+            transition: all 0.3s ease;
+            padding: 5px;
+        }
+
+        .menu-icon:hover {
+            color: orange;
+            transform: scale(1.1);
+        }
+
+        /* Overlay for mobile menu */
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            backdrop-filter: blur(3px);
+        }
+
+        .menu-overlay.show {
+            display: block;
+        }
+
+        /* Mobile Menu */
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 20px;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            header img {
+                height: 45px;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background: linear-gradient(180deg, #0A2342 0%, #051b2f 100%);
+                width: 280px;
+                padding: 0;
+                margin-top: 0;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                z-index: 1001;
+                border-top: 3px solid orange;
+                border-radius: 0 0 8px 8px;
+                overflow: hidden;
+            }
+
+            nav.show {
+                display: flex;
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            nav a {
+                padding: 14px 22px;
+                border-bottom: 1px solid rgba(255, 165, 0, 0.1);
+                text-align: left;
+                font-size: 15px;
+                font-weight: 500;
+                letter-spacing: 0.3px;
+                transition: all 0.2s ease;
+                border-radius: 0;
+                margin: 0;
+            }
+
+            nav a::after {
+                display: none;
+            }
+
+            nav a:hover {
+                background-color: rgba(255, 165, 0, 0.15);
+                padding-left: 28px;
+                color: orange;
+            }
+
+            nav a:last-child {
+                border-bottom: none;
+            }
+
+            nav a strong {
+                display: block;
+                font-size: 12px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: orange;
+                margin-bottom: 2px;
+            }
+
+            .menu-icon {
+                display: block;
+                font-size: 28px;
+            }
+        }
+
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    /* Hero Section */
+    .hero {
+      background: #0f3666;
+      color: #fff;
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.9);
+    }
+    /* Content Section */
+    .section {
+      padding: 3rem 1rem;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: 1fr;
+    }
+    @media(min-width: 900px) {
+      .container {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+      }
+    }
+    .about-text h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--brand-dark);
+    }
+    .about-text p {
+      margin-bottom: 1rem;
+      color: var(--muted);
+    }
+    .about-text ul {
+      list-style: none;
+      padding: 0;
+    }
+    .about-text ul li {
+      background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" fill="%230ea5e9" height="16" width="16" viewBox="0 0 16 16"%3E<path d="M6 10.793 3.354 8.146l-.708.708L6 12.207l7.354-7.353-.708-.708z"/></svg>') no-repeat left center;
+      background-size: 16px;
+      padding-left: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .about-image img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: block;
+    }
+   
+        /* ---------- FOOTER ---------- */
+        
+  .site-footer {
+    background: #0b1324;
+    color: #cbd5e1;
+    font-family: system-ui, sans-serif;
+  }
+  .footer-top {
+    padding: 3rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+  .footer-col h3, .footer-col h4 {
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  .footer-col p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer-col ul li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-col ul li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .footer-col ul li a:hover {
+    color: #38bdf8;
+  }
+  .social-links a img {
+    width: 24px;
+    height: 24px;
+    margin-right: 0.5rem;
+    filter: brightness(0) invert(1);
+    transition: filter 0.2s ease;
+  }
+  .social-links a:hover img {
+    filter: brightness(0) invert(0.6) sepia(1) hue-rotate(180deg) saturate(5);
+  }
+  .footer-bottom {
+    background: #0a0f1d;
+    padding: 1rem 1rem;
+    font-size: 0.85rem;
+    text-align: center;
+    color: #94a3b8;
+  }
+  .footer-bottom .disclaimer {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+  </style>
+</head>
+<body>
+
+    <header>
+        <img src="./logo.png" alt="Law Firm Logo" class="logo">
+        <span class="menu-icon" onclick="toggleMenu()">☰</span>
+        <nav id="navMenu">
+            <a href="./home.html">Home</a>
+            <a href="./home.html#services">Services</a>
+            <a href="./home.html#about">About Us</a>
+            <a href="./home.html#contact">Contact</a>
+        </nav>
+    </header>
+    
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>About Us</h1>
+    <p>Committed to delivering exceptional legal services built on integrity, expertise, and a dedication to client success.</p>
+  </section>
+
+  <!-- Content -->
+  <section class="section">
+     <h1 style=" text-align: center;"> <strong> OUR TEAM </strong></h1>
+    
+     <div class="container">
+     <div class="about-image">
+        <img src="./OLAKUNLE-AKINTOLA-ESQ.jpg" alt="OAC Legal Practitioners Office">
+    </div>
+    <div class="about-text">
+        <p style="color: #000000;"><strong >OLAKUNLE AKINTOLA ESQ.</strong> <br> Olakunle Akintola holds a law degree from Obafemi Awolowo University, Ile Ife and 
+        subsequently had his law school in the Nigerian Law School, Abuja. He served as a youth 
+        corper with Department of Public Prosecutions, Ministry of Justice, Enugu State. 
+        After his service year, Mr. Akintola commenced his legal practice with the prestigious law firm of 
+        Akindelano Lega! Practitioners where he horned his legal skills in commercial practice and 
+        litigation directly under Chief Akinwande Delano SAN. 
+        He left Akindelano Legal Practitioners to establish his law firm "Olakunle Akintola & Co.". Mr. 
+        Akintola practice areas cut across commercial law practice, criminal law and civil litigation. He is 
+        exposed to the procedural and substantive aspects of litigating contractual and other claims and 
+        he had also achieved detailed firsthand experience of pre-trial discovery methods and 
+        negotiation of out-of-court settlement. </p>
+    </div>
+
+
+    <div class="about-image">
+        <img src="./OLAKUNLE-AKINTOLA-ESQ.jpg" alt="OAC Legal Practitioners Office">
+    </div>
+    <div class="about-text">
+        <p style="color: #000000;"><strong >ADESHOLA ADEBAYO ESQ.</strong> <br> Adeshola Adebayo holds a law degree from Obafemi Awolowo University, Ile Ife and 
+        subsequently had his law school in the Nigerian Law School, Abuja. He served as a youth 
+        corper with Department of Public Prosecutions, Ministry of Justice, Enugu State. 
+        After his service year, Mr. Akintola commenced his legal practice with the prestigious law firm of 
+        Akindelano Lega! Practitioners where he horned his legal skills in commercial practice and 
+        litigation directly under Chief Akinwande Delano SAN. 
+        He left Akindelano Legal Practitioners to establish his law firm "Olakunle Akintola & Co.". Mr. 
+        Akintola practice areas cut across commercial law practice, criminal law and civil litigation. He is 
+        exposed to the procedural and substantive aspects of litigating contractual and other claims and 
+        he had also achieved detailed firsthand experience of pre-trial discovery methods and 
+        negotiation of out-of-court settlement. </p>
+    </div>
+
+    <div class="about-image">
+        <img src="./OLAKUNLE-AKINTOLA-ESQ.jpg" alt="OAC Legal Practitioners Office">
+    </div>
+  
+    <div class="about-text">
+       <p style="color: #000000;"><strong >OLUMIDE ORIDUPA ESQ.</strong> <br> Olumide Oridupa holds a law degree from Obafemi Awolowo University, Ile Ife and 
+        subsequently had his law school in the Nigerian Law School, Abuja. He served as a youth 
+        corper with Department of Public Prosecutions, Ministry of Justice, Enugu State. 
+        After his service year, Mr. Akintola commenced his legal practice with the prestigious law firm of 
+        Akindelano Lega! Practitioners where he horned his legal skills in commercial practice and 
+        litigation directly under Chief Akinwande Delano SAN. 
+        He left Akindelano Legal Practitioners to establish his law firm "Olakunle Akintola & Co.". Mr. 
+        Akintola practice areas cut across commercial law practice, criminal law and civil litigation. He is 
+        exposed to the procedural and substantive aspects of litigating contractual and other claims and 
+        he had also achieved detailed firsthand experience of pre-trial discovery methods and 
+        negotiation of out-of-court settlement. </p>
+    </div>
+
+   <div class="about-image">
+        <img src="./ATINUKE.jpg" alt="OAC Legal Practitioners Office">
+   </div>
+    <div class="about-text">
+        <p style="color: #000000;"><strong >ATINUKE AJIBOLA ESQ.</strong> <br> Atinuke Ajibola is a graduate of Lead City University. She obtained her LLB in 2019 and proceeded to the Nigerian Law School where she had BL in 2020. She joined the Law Firm in 2020 as an associate., Ibadan, and joined Olakunle Akintola & Co. on September, 2020 after obtaining her BL from the Nigerian Law School, Yenegoa, Bayelsa  State.
+        Mrs. Atinuke Ajibola's interest cuts across various fields of law, but she maintains a dogged interest in 
+        Family Law and Property Law practice. Mrs. Atinuke Ajibola is hardworking and she is a guru in relationship settlement and she is a shining example to her colleagues.
+    </div>
+      
+  
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1528747045269-390fe33c19d4?auto=format&fit=crop&w=1000&q=80" alt="OAC Legal Practitioners Office">
+      </div>
+      <div class="about-text">
+        <p style="color: #000000;" ><strong > TITILAYO AKINTOLA ESQ.</strong> <br> Titilayo Akintola holds LL.M in International Business and Commercial Law from Liverpool John Moores 
+        University, United Kingdom. She worked briefly as Assistant Practice Manager in B.A. LAW 
+        Bolaji Ayorinde (S.A.N) & Co. before proceeding to the Nigerian Law School, Abuja. She was called to the Nigerian Bar in 2022. She joined the Law Firm immediately after her call. Titilayo has dept practice in Commercial Law, Banking Law, Administrative Law, Adoption Law and International Finance Law among other areas of practice. She is a quick thinker and versatile Lawyer.
+       </p>
+        </div>
+
+
+        <div class="about-image">
+        <img src="./kehinde.jpg" alt="OAC Legal Practitioners Office">
+      </div>
+      <div class="about-text">
+        <p style="color: #000000;"><strong >KEHINDE ODELEKE ESQ.</strong> <br> Kehinde Odeleke graduated from the Faculty of Law, Joseph Ayo Babalola University
+           in 2023 where she bagged LLB with Second Class Upper honour. Kehinde proceeded to the Nigeria Law School and repeated the same feat by bagging Second Class Upper honour
+            in her Final Examination. Kehinde was called to the Bar in September, 2024. She joined the law firm immadiately after her call to the bar. Kehinde is a good researcher, a prolific writer and very good in settlement of pleadings. She has a flair to litigation. Despite her year of call, Kehinde is handling some complex litigation which are more than her age at the Bar. Kehinde is able to cope with the complex assignment as a result of the team work being operated in OLAKUNLE AKINTOLA & CO. Kehinde is hardworking and a shining example to her colleagues.  </p>  
+        </div>
+      
+    </div>
+      <div>
+        <h2>OUR FEE/FINANCIAL PROPOSAL </h2>
+        <p>To give our client the financial control and predictability needed for business to thrive and excel, 
+        we offer competitive rates. 
+        OAC always aims to encourage long-term relationships with its clients and to provide value for 
+        money.</p>
+        <p>The fee structure takes into consideration factors such as: </p>
+        <ul>
+          <li>The complexity of the matter </li>
+          <li>The seniority of counsel handling the matter </li>
+          <li>The specialized knowledge involved </li>
+          <li>The volume and importance of documents prepared or studied and the value of the transaction. </li>
+        </ul>
+        <p>We also offer hourly billing for foreign clients who are more familiar with this method of charging. </p>
+        <p>OAC is pleased to discuss all billing arrangements with clients as and when appropriate and 
+        provide an estimate of legal fees or a breakdown of services rendered upon request. </p>
+    </div>
+    <div>
+        <h2>OUR OFFICE LOCATION AND CONTACT DETAILS </h2>
+        <p>OAC has its head office in the capital city of Ibadan. It also has branch offices in Akure and 
+        Lagos.</p>
+        <p>Understandably, Lagos is the commercial nerve-centre and this is where the banks, big 
+        corporate bodies, significant number of government parastatals have their headquarters. Thus, 
+        the firm has always taken advantage of the proximity of Ibadan to Lagos, which is only about an 
+        hour's drive away, and has been able to adequately take care of the interest of its clients whose 
+        head offices are in Lagos. </p>
+        <p>Abuja is no doubt the administrative headquarters of the nation and the proximity of Ibadan to 
+        Lagos has enabled the firm to make use of the local airport situate at Ikeja, Lagos to access 
+        Abuja with ease. Recently however, the airport in Ibadan has become operational, with flights to 
+        and from Abuja from Monday to Sunday every week. </p>
+               
+    </div>
+    <div><ul>
+          <li> <strong>IBADAN OFFICE</strong></li>
+          <p>Olakunle Akintola & Co. NO.56, Liberty Stadium Road, Beside Okart Furniture,<br> 
+          Off Ring-Road, Oke-Ado, Ibadan, Oyo State.</p>
+          
+        </ul>
+    </div>
+    <div>
+        <ul>
+          <li><strong>LAGOS OFFICE</strong></li>
+          <p>Olakunle Akintola & Co., C/O Bamidele Ibironke SAN & Co., <br>
+            Block A, Plot 11A, Hannat Balogun Close, Dolphin Estate Extention,Ikoyi, Lagos, Nigeria.</p>
+          <li> <strong>CONTACT DETAILS</strong>   </li>
+          <p><strong>OLAKUNLE AKINTOLA ESQ. </strong></p>
+          <p>Tel: +234 703 5644 544; +234 805 5843 337 <br>e-mail: akintolaolakunle@yahoo.com</p>
+        </ul>
+    </div>
+      </div>
+    </section>
+
+<!-- CONTACT -->
+    <footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-container">
+      <!-- About -->
+      <div class="footer-col">
+        <h3>OAC Legal Practitioners</h3>
+        <p>Providing expert legal solutions with integrity, precision, and dedication. Serving clients in Nigeria’s banking, insurance, corporate, and capital market sectors with unmatched expertise.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li>Home</li>
+          <li>About Us</li>
+          <li>Practice Areas</li>
+          <li>Our Team</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+
+      <!-- Practice Areas -->
+      <div class="footer-col">
+        <h4>Practice Areas</h4>
+        <ul>
+          <li><a href="./capital.html">Capital Market Law</a></li>
+          <li><a href="./bankinsurance.html">Banking &amp; Insurance</a></li>
+          <li><a href="./cooperate.html">Corporate &amp; Commercial</a></li>
+          <li><a href="./foriegn.html">Foreign Investment</a></li>
+          <li><a href="./employment.html">Employment &amp; Labour Law</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+       <p>📍 Olakunle Akintola & Co. NO.56, Liberty Stadium Road, Beside Okart Furniture,<br> 
+           Off Ring-Road, Oke-Ado, Ibadan, Oyo State.</p>
+        <p>📞 <a href="tel:+234 703 5644 544">+234 703 5644 544</a></p>
+        <p>📧 <a href="akintolaolakunle@yahoo.com">akintolaolakunle@yahoo.com</a></p>
+        <div class="social-links">
+        <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd5e1" viewBox="0 0 24 24">
+        <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 
+        23.403.597 24 1.325 24h11.495v-9.294H9.692v-3.622h3.128V8.413
+        c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.794.143v3.24h-1.918
+        c-1.504 0-1.796.716-1.796 1.765v2.316h3.588l-.467 3.622h-3.121V24h6.116
+        C23.403 24 24 23.403 24 22.676V1.325C24 .597 23.403 0 22.675 0z"/></svg></a>
+        
+        <a href="#" aria-label="twitter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd5e1" viewBox="0 0 24 24">
+        <path d="M22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 
+        23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 
+        22.271V1.729C24 .774 23.2 0 22.225 0zM7.119 20.452H3.56V9.035h3.559
+        v11.417zM5.34 7.511c-1.137 0-2.057-.92-2.057-2.057 
+        0-1.138.92-2.058 2.057-2.058 1.138 0 2.058.92 
+        2.058 2.058 0 1.137-.92 2.057-2.058 2.057zm15.112 
+        12.941h-3.558v-5.569c0-1.327-.026-3.037-1.852-3.037-1.853 
+        0-2.137 1.448-2.137 2.944v5.662h-3.558V9.035h3.415v1.561h.048
+        c.476-.9 1.637-1.852 3.37-1.852 3.605 0 4.27 2.372 4.27 
+        5.455v6.253z"/></svg></a>
+
+        <a href="#" aria-label="linkedin">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd5e1" viewBox="0 0 24 24">
+        <path d="M22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 
+        23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 
+        22.271V1.729C24 .774 23.2 0 22.225 0zM7.119 20.452H3.56V9.035h3.559
+         v11.417zM5.34 7.511c-1.137 0-2.057-.92-2.057-2.057 
+         0-1.138.92-2.058 2.057-2.058 1.138 0 2.058.92 
+         2.058 2.058 0 1.137-.92 2.057-2.058 2.057zm15.112 
+        12.941h-3.558v-5.569c0-1.327-.026-3.037-1.852-3.037-1.853 
+        0-2.137 1.448-2.137 2.944v5.662h-3.558V9.035h3.415v1.561h.048
+        c.476-.9 1.637-1.852 3.37-1.852 3.605 0 4.27 2.372 4.27 
+        5.455v6.253z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-container">
+      <p>&copy; 2025 OAC Legal Practitioners. All Rights Reserved.</p>
+      <p class="disclaimer">Disclaimer: This website provides general information and does not constitute legal advice. For specific guidance, please consult our legal team.</p>
+    </div>
+  </div>
+</footer>
+  <script>
+function toggleMenu() {
+            document.getElementById("navMenu").classList.toggle("show");
+        }
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Manage Blog</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef2f3; margin: 0; padding: 0; }
+    header { background: #2c3e50; color: #fff; text-align: center; padding: 15px 0; }
+    .container { width: 90%; max-width: 800px; margin: 20px auto; }
+    form { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    form input, form textarea { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; }
+    form button { padding: 10px 15px; background: #27ae60; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+    form button:hover { background: #219150; }
+    .post { background: #fff; padding: 15px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .post img { max-width: 100%; border-radius: 8px; margin-top: 10px; }
+    .actions button { margin-right: 10px; padding: 5px 10px; border: none; cursor: pointer; border-radius: 5px; }
+    .edit { background: #f39c12; color: #fff; }
+    .delete { background: #c0392b; color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard - Manage Posts</h1>
+  </header>
+
+  <div class="container">
+    <form id="postForm">
+      <input type="hidden" id="postId">
+      <input type="text" id="title" placeholder="Post Title" required>
+      <textarea id="content" rows="5" placeholder="Post Content" required></textarea>
+      <input type="file" id="imageUpload" accept="image/*">
+      <button type="submit">Save Post</button>
+    </form>
+
+    <div id="postList"></div>
+  </div>
+
+  <script>
+    function loadPosts() {
+      let posts = JSON.parse(localStorage.getItem("posts")) || [];
+      let postList = document.getElementById("postList");
+      postList.innerHTML = "";
+
+      posts.forEach((post, index) => {
+        let div = document.createElement("div");
+        div.className = "post";
+        div.innerHTML = `
+          <h2>${post.title}</h2>
+          <p>${post.content}</p>
+          ${post.image ? `<img src="${post.image}" alt="Post Image">` : ""}
+          <div class="actions">
+            <button class="edit" onclick="editPost(${index})">Edit</button>
+            <button class="delete" onclick="deletePost(${index})">Delete</button>
+          </div>
+        `;
+        postList.appendChild(div);
+      });
+    }
+
+    function savePost(e) {
+      e.preventDefault();
+      let title = document.getElementById("title").value;
+      let content = document.getElementById("content").value;
+      let postId = document.getElementById("postId").value;
+      let imageInput = document.getElementById("imageUpload");
+      let posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+      if (imageInput.files && imageInput.files[0]) {
+        let reader = new FileReader();
+        reader.onload = function (e) {
+          let postData = { title, content, image: e.target.result };
+
+          if (postId) {
+            posts[postId] = postData;
+          } else {
+            posts.push(postData);
+          }
+
+          localStorage.setItem("posts", JSON.stringify(posts));
+          resetForm();
+          loadPosts();
+        };
+        reader.readAsDataURL(imageInput.files[0]);
+      } else {
+        let postData = { title, content, image: postId ? posts[postId].image : "" };
+
+        if (postId) {
+          posts[postId] = postData;
+        } else {
+          posts.push(postData);
+        }
+
+        localStorage.setItem("posts", JSON.stringify(posts));
+        resetForm();
+        loadPosts();
+      }
+    }
+
+    function editPost(index) {
+      let posts = JSON.parse(localStorage.getItem("posts")) || [];
+      document.getElementById("postId").value = index;
+      document.getElementById("title").value = posts[index].title;
+      document.getElementById("content").value = posts[index].content;
+    }
+
+    function deletePost(index) {
+      let posts = JSON.parse(localStorage.getItem("posts")) || [];
+      posts.splice(index, 1);
+      localStorage.setItem("posts", JSON.stringify(posts));
+      loadPosts();
+    }
+
+    function resetForm() {
+      document.getElementById("postForm").reset();
+      document.getElementById("postId").value = "";
+    }
+
+    document.getElementById("postForm").addEventListener("submit", savePost);
+
+    loadPosts();
+  </script>
+</body>
+</html>
